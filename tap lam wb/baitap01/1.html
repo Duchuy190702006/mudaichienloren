@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đại Chiến Loren - Landing Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('123.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+        }
+        header {
+            background: rgba(37, 32, 32, 0.8);
+            padding: 4px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #c19a3b;
+            transition: all 0.3s ease; /* Tạo hiệu ứng chuyển màu mượt mà */
+        }
+        .header-scrolled {
+            background: rgba(0, 0, 0, 0.95) !important; /* Màu đen đậm hơn khi cuộn */
+            padding: 2px 0 !important; /* Thu nhỏ thanh menu lại một chút cho chuyên nghiệp */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .top-logo img {
+            height: 100px; /* Phóng to logo trên thanh menu */
+            transition: 0.3s;
+        }
+        .top-logo:hover img {
+            filter: drop-shadow(0 0 10px #f1c40f);
+        }
+        nav {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            gap: 40px; /* Tăng khoảng cách giữa các mục */
+        }
+        nav a {
+            color: #f1c40f;
+            text-decoration: none;
+            font-weight: bold; /* Giữ nguyên độ đậm */
+            font-size: 1.1rem; /* Tăng kích thước chữ */
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #f1c40f;
+        }
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images8.alphacoders.com/514/514152.jpg') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+        .hero h1 {
+            margin-bottom: 50px; /* Tăng khoảng cách để đẩy các nút xuống dưới */
+        }
+        .hero-logo {
+            width: 2000px; /* Phóng to lại logo như cũ */
+            max-width: 95%;
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(0,0,0,0.8));
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        .sub-btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        /* Style cho nút Đăng ký bằng hình ảnh */
+        .btn-register-img {
+            transition: all 0.3s ease;
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .btn-download-img img,
+        .btn-register-img img,
+        .btn-recharge-img img { /* Áp dụng cho cả 3 nút hình ảnh */
+            height: 70px; /* Điều chỉnh chiều cao để cân đối với 2 nút bên cạnh */
+            cursor: pointer;
+            display: block;
+        }
+        .btn-register-img img {
+            height: 100px; /* Nút đăng ký to hơn */
+        }
+
+        /* Style cho nút Tải Game bằng hình ảnh */
+        .btn-download-img {
+            transition: all 0.3s ease;
+            display: flex;
+            animation: pulse-red-img 2s infinite; /* Hiệu ứng phát sáng đỏ */
+        }
+
+        /* Style cho nút Nạp Thẻ bằng hình ảnh */
+        .btn-recharge-img {
+            transition: all 0.3s ease;
+            display: flex;
+            animation: pulse-green-img 2s infinite; /* Hiệu ứng phát sáng xanh */
+        }
+
+        /* Hiệu ứng khi di chuột vào: Sáng mạnh hơn */
+        .btn-download-img:hover { transform: scale(1.1); filter: drop-shadow(0 0 25px #ff4d4d); }
+        .btn-recharge-img:hover { transform: scale(1.1); filter: drop-shadow(0 0 25px #2ecc71); }
+        
+        .btn-register-img:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px #f1c40f);
+        }
+
+        .btn:hover { transform: scale(1.05); }
+
+        /* Bố cục Tin tức & Thông tin máy chủ */
+        .content-section {
+            max-width: 1300px;
+            margin: 50px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Cột trái nhỏ hơn cột phải */
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .content-section { grid-template-columns: 1fr; }
+        }
+
+        .section-box {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #c19a3b;
+            padding: 20px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #f1c40f;
+            border-bottom: 2px solid #c19a3b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Style Thông tin máy chủ */
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .info-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dotted #444;
+        }
+        .info-list li span:first-child { color: #aaa; }
+        .info-list li span:last-child { color: #f1c40f; font-weight: bold; }
+
+        /* Style Tin tức */
+        .news-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .tab-item {
+            padding: 5px 15px;
+            background: #c19a3b;
+            color: #000;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .news-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+            text-decoration: none;
+            color: #eee;
+            transition: 0.3s;
+        }
+        .news-item:hover { color: #f1c40f; padding-left: 5px; }
+        .news-tag {
+            font-size: 0.8rem;
+            padding: 2px 6px;
+            border: 1px solid #c19a3b;
+            color: #c19a3b;
+            margin-right: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #000;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        /* Style cho Bảng Xếp Hạng */
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+        .ranking-table th {
+            background: rgba(193, 154, 59, 0.3);
+            color: #f1c40f;
+            padding: 15px;
+            text-align: left;
+            text-transform: uppercase;
+            border-bottom: 2px solid #c19a3b;
+        }
+        .ranking-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #222;
+        }
+        .ranking-table tr:hover {
+            background: rgba(241, 196, 15, 0.05);
+            transition: 0.3s;
+        }
+        /* Màu sắc cho Top 3 */
+        .rank-1 { color: #ffd700; font-weight: bold; text-shadow: 0 0 5px #ffd700; }
+        .rank-2 { color: #c0c0c0; font-weight: bold; }
+        .rank-3 { color: #cd7f32; font-weight: bold; }
+        
+        .char-name { color: #ecf0f1; }
+        .char-class { color: #3498db; font-style: italic; }
+
+        /* Định nghĩa chuyển động phát sáng */
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 5px #e74c3c; }
+            50% { box-shadow: 0 0 20px #e74c3c; }
+            100% { box-shadow: 0 0 5px #e74c3c; }
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 5px #27ae60; }
+            50% { box-shadow: 0 0 20px #27ae60; }
+            100% { box-shadow: 0 0 5px #27ae60; }
+        }
+
+        /* Định nghĩa chuyển động phát sáng cho các nút hình ảnh */
+        @keyframes pulse-red-img {
+            0% { filter: drop-shadow(0 0 5px #e74c3c); }
+            50% { filter: drop-shadow(0 0 20px #e74c3c); }
+            100% { filter: drop-shadow(0 0 5px #e74c3c); }
+        }
+
+        @keyframes pulse-green-img {
+            0% { filter: drop-shadow(0 0 5px #27ae60); }
+            50% { filter: drop-shadow(0 0 20px #27ae60); }
+            100% { filter: drop-shadow(0 0 5px #27ae60); }
+        }
+
+        /* Style cho danh sách nhân vật */
+        #character-selection {
+            display: none;
+            max-width: 1600px; /* Mở rộng chiều ngang để đủ chỗ cho 6 nhân vật nằm ngang */
+            margin: 150px auto 50px;
+            padding: 20px;
+            animation: fadeIn 1s ease;
+            
+            flex-wrap: nowrap; /* Ép tất cả nhân vật nằm trên cùng 1 hàng duy nhất */
+            justify-content: space-evenly; /* Căn đều khoảng cách giữa các nhân vật */
+            gap: 15px; /* Thu hẹp khoảng cách giữa các nhân vật */
+        }
+        .char-card {
+            border-radius: 10px;
+            padding: 15px; /* Giảm padding để thu hẹp kích thước thẻ */
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            flex: 0 0 auto; /* Đảm bảo thẻ giữ nguyên kích thước, không bị co lại */
+        }
+        .char-card:hover {
+            transform: translateY(-15px);
+            /* box-shadow đã bị loại bỏ vì nền trong suốt, hiệu ứng glow sẽ áp dụng trực tiếp lên ảnh */
+        }
+        .char-card img {
+            width: 220px; /* Phóng to ảnh nhân vật */
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, filter 0.3s ease; /* Thêm filter vào transition */
+        }
+        .char-card:hover img {
+            transform: scale(1.15); /* Phóng to ảnh nhân vật lên khoảng 15% khi di chuột vào */
+            filter: drop-shadow(0 0 15px #f1c40f); /* Hiệu ứng hào quang vàng */
+        }
+        .char-card h3 {
+            color: #f1c40f;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Style cho phần hiển thị phiên bản ở cuối trang */
+        .version-info-footer {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .version-info-footer img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(193, 154, 59, 0.4));
+        }
+
+        /* Style cho icon nổi (điện thoại & tin nhắn) khi cuộn */
+        .floating-phone,
+        .floating-message {
+            position: fixed;
+            right: 15px;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.4s ease;
+        }
+        .floating-phone { bottom: 30px; }
+        .floating-message { bottom: 100px; } /* Đặt cao hơn icon điện thoại */
+
+        .floating-phone.show,
+        .floating-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .floating-phone img,
+        .floating-message img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .floating-phone img { filter: drop-shadow(0 0 10px #27ae60); }
+        .floating-message img { filter: drop-shadow(0 0 10px #3498db); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="#" class="top-logo">
+                <img src="https://daichienloren.vn/wp-content/themes/daichienloren/assets/images/logo.png" alt="Logo">
+            </a>
+            <nav>
+                <a href="#" id="nav-trang-chu">Trang Chủ</a>
+                <a href="https://web.facebook.com/daichienlorenvn?rdid=FoHxnxvzu8cNfNJh&share_url=https%3A%2F%2Fweb.facebook.com%2Fshare%2F17NvW4MKN3%2F%3F_rdc%3D1%26_rdr#" target="_blank">Tin Tức</a>
+                <a href="#" id="nav-nhan-vat">Nhân Vật</a>
+                <a href="https://web.facebook.com/groups/daichienloren/?_rdc=1&_rdr#" target="_blank">Cộng Đồng</a>
+                <a href="#">Xếp Hạng</a>
+            </nav>
+        </div>
+    </header>
+
+    <a href="tel:0123456789" class="floating-phone">
+        <img src="https://png.pngtree.com/png-vector/20201028/ourmid/pngtree-phone-icon-in-solid-circle-png-image_2380227.jpg" alt="Liên hệ">
+    </a>
+
+    <a href="#" class="floating-message">
+        <img src="https://png.pngtree.com/png-vector/20210104/ourmid/pngtree-message-icon-text-png-image_2694832.jpg" alt="Nhắn tin">
+    </a>
+
+    <!-- Phần danh sách nhân vật sẽ hiện ra -->
+    <div id="character-selection">
+        <div class="char-card" data-bg="https://images.alphacoders.com/673/673981.jpg">
+            <img src="dk.jpg" alt="Kiếm Sĩ">
+        </div>
+        <div class="char-card" data-bg="https://images4.alphacoders.com/673/673983.jpg">
+            <img src="elf.jpg" alt="Cung Thủ">
+        </div>
+        <div class="char-card" data-bg="https://images2.alphacoders.com/673/673979.jpg">
+            <img src="dw.jpg" alt="Pháp Sư">
+        </div>
+        <div class="char-card" data-bg="https://images.alphacoders.com/673/673986.jpg">
+            <img src="dl.jpg" alt="Chúa Tể">
+        </div>
+        <div class="char-card" data-bg="https://images2.alphacoders.com/673/673985.jpg">
+            <img src="mg.jpg" alt="Ma Kiếm">
+        </div>
+        <div class="char-card" data-bg="https://images5.alphacoders.com/673/673982.jpg">
+            <img src="sum.jpg" alt="Kỵ Sĩ">
+        </div>
+    </div>
+
+    <section class="hero">
+        <h1><img src="https://mulegend.vn/themes/web/images/text-main.webp" alt="Đại Chiến Loren" class="hero-logo"></h1>
+        <div class="btn-group">
+            <a href="https://id.titanstudio.vn/quick-register2#step-1" class="btn-register-img" target="_blank">
+                <img src="https://daichienloren.vn/wp-content/themes/daichienloren/assets/images/dang-ky.png" alt="Đăng Ký">
+            </a>
+            <div class="sub-btn-group">
+                <a href="https://daichienloren.vn/tai-game" class="btn-download-img" target="_blank">
+                    <img src="https://daichienloren.vn/wp-content/themes/daichienloren/assets/images/tai-game.png" alt="Tải Game">
+                </a>
+                <a href="https://id.titanstudio.vn/quick-register2#step-1" class="btn-recharge-img" target="_blank">
+                    <img src="https://daichienloren.vn/wp-content/themes/daichienloren/assets/images/nap-the.png" alt="Nạp Thẻ">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <!-- Cột trái: Thông tin máy chủ -->
+        <div class="section-box">
+            <div class="section-title">Thông tin máy chủ</div>
+            <ul class="info-list">
+                <li><span>Phiên bản:</span> <span>Season 2 Classic</span></li>
+                <li><span>Kinh nghiệm:</span> <span>10x</span></li>
+                <li><span>Tỷ lệ rơi đồ:</span> <span>5%</span></li>
+                <li><span>Giới hạn:</span> <span>3 Account/PC</span></li>
+                <li><span>Đường truyền:</span> <span>Tốc độ cao 1Gbps</span></li>
+            </ul>
+        </div>
+
+        <!-- Cột phải: Tin tức & Sự kiện -->
+        <div class="section-box">
+            <div class="section-title">Tin tức & Sự kiện</div>
+            <div class="news-tabs">
+                <div class="tab-item">Tất cả</div>
+                <div class="tab-item">Sự kiện</div>
+                <div class="tab-item">Hướng dẫn</div>
+            </div>
+            <div class="news-list">
+                <a href="#" class="news-item">
+                    <span><span class="news-tag">Sự kiện</span> Khai mở máy chủ LOREN (SS2)</span>
+                    <small>15/10</small>
+                </a>
+                <a href="#" class="news-item">
+                    <span><span class="news-tag">Hot</span> Đua TOP nhận ngay Wing 3</span>
+                    <small>14/10</small>
+                </a>
+                <a href="#" class="news-item">
+                    <span><span class="news-tag">Thông báo</span> Bảo trì định kỳ máy chủ</span>
+                    <small>12/10</small>
+                </a>
+                <a href="#" class="news-item">
+                    <span><span class="news-tag">Sự kiện</span> Công Thành Chiến rực lửa</span>
+                    <small>10/10</small>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" style="display: block;">
+        <div class="section-title">BẢNG XẾP HẠNG CAO THỦ</div>
+        <table class="ranking-table">
+            <thead>
+                <tr>
+                    <th>Hạng</th>
+                    <th>Nhân Vật</th>
+                    <th>Lớp Nhân Vật</th>
+                    <th>Cấp Độ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="rank-1">1</td>
+                    <td class="char-name">LorenKing</td>
+                    <td class="char-class">Dark Knight</td>
+                    <td>400</td>
+                </tr>
+                <tr>
+                    <td class="rank-2">2</td>
+                    <td class="char-name">ElfQueen</td>
+                    <td class="char-class">Fairy Elf</td>
+                    <td>398</td>
+                </tr>
+                <tr>
+                    <td class="rank-3">3</td>
+                    <td class="char-name">DarkLord_VN</td>
+                    <td class="char-class">Dark Lord</td>
+                    <td>395</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td class="char-name">MasterWizard</td>
+                    <td class="char-class">Dark Wizard</td>
+                    <td>390</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="version-info-footer">
+        <img src="https://daichienloren.vn/wp-content/themes/daichienloren/assets/images/page5/phien_ban.png" alt="Version Season 2">
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Dai Chien Loren. All Rights Reserved.</p>
+        <p>Phát triển bởi người hâm mộ Mu Online.</p>
+    </footer>
+
+    <script>
+        // Lắng nghe sự kiện cuộn trang
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            const phoneIcon = document.querySelector('.floating-phone');
+            const messageIcon = document.querySelector('.floating-message');
+
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+
+            // Hiện icon điện thoại khi cuộn xuống quá 200px
+            if (window.scrollY > 200) {
+                phoneIcon.classList.add('show');
+                messageIcon.classList.add('show');
+            } else {
+                phoneIcon.classList.remove('show');
+                messageIcon.classList.remove('show');
+            }
+        });
+
+        // Hàm dùng chung để quay lại trang chủ (Reset giao diện)
+        function handleResetToHome(e) {
+            e.preventDefault();
+            // Khôi phục background ban đầu
+            document.body.style.backgroundImage = "url('123.png')";
+
+            // Hiện lại các phần tử đã ẩn và khôi phục đúng kiểu hiển thị (block/grid/flex)
+            const elementsToShow = document.querySelectorAll('section, footer, .version-info-footer, .floating-phone, .floating-message');
+            elementsToShow.forEach(el => {
+                el.style.display = el.getAttribute('data-old-display') || '';
+            });
+
+            // Ẩn danh sách nhân vật
+            document.getElementById('character-selection').style.display = 'none';
+        }
+
+        // Gán sự kiện reset cho cả nút Trang Chủ và Logo góc trái
+        document.getElementById('nav-trang-chu').addEventListener('click', handleResetToHome);
+        document.querySelector('.top-logo').addEventListener('click', handleResetToHome);
+
+        // Xử lý thay đổi background khi nhấn vào mục Nhân Vật
+        document.getElementById('nav-nhan-vat').addEventListener('click', function(e) {
+            e.preventDefault(); // Ngăn việc trang web tự cuộn lên đầu khi nhấn link #
+
+            // Tìm và ẩn tất cả các phần tử nội dung trừ header
+            const elementsToHide = document.querySelectorAll('section, footer, .version-info-footer, .floating-phone, .floating-message');
+            elementsToHide.forEach(el => {
+                el.setAttribute('data-old-display', el.style.display); // Lưu lại kiểu hiển thị trước khi ẩn
+                el.style.display = 'none';
+            });
+
+            // Hiện danh sách nhân vật
+            document.getElementById('character-selection').style.display = 'flex'; /* Thay đổi thành flex */
+        });
+    </script>
+</body>
+</html>
